@@ -29,9 +29,15 @@ A native FreeCAD version of [Rally for Onshape](../README.md), plus a modern, sh
 
 Show or hide it with **Tools → Rally toolbar**. **Tools → Rally pen sidebar** does the same for the sidebar. Everything else is under **Tools → Rally settings…** or the ⚙ button.
 
+## Auto-update
+
+On every startup Rally checks the `freecad-addon` branch in the background. If there's a newer commit, it downloads it, verifies it, and replaces the installed files. The new version runs after your next restart, and a status-bar message tells you when that's needed. You can turn this off in Rally settings → **Update Rally automatically on startup**.
+
+Auto-update is skipped when the add-on folder is a git checkout or a symlink, so local development is never overwritten. That includes Addon Manager installs, which the Addon Manager updates itself.
+
 ## Modern theme
 
-Choose **App theme → Rally Dark** or **Rally Light** in Rally settings. It restyles menus, toolbars, inputs, tabs, panels, trees, the Task panel and scrollbars with a flat zinc palette, rounded corners and a blue accent. Choose **FreeCAD default** to switch back.
+The Rally theme is **on by default**. It picks Rally Dark or Rally Light to match FreeCAD's current theme, and on first run it sets a matching gradient for the 3D view background. To force one of them, choose **App theme → Rally Dark** or **Rally Light** in Rally settings. Choose **FreeCAD default** to turn the theme off. It restyles menus, toolbars, inputs, tabs, panels, trees, the Task panel and scrollbars with a flat zinc palette, rounded corners and a blue accent. Choose **FreeCAD default** to switch back.
 
 The same themes ship as FreeCAD **preference packs** (`PreferencePacks/`), which also set a matching gradient for the 3D view background. Load them from **Edit → Preferences → General → Preference packs**. After editing `rally_freecad/app_theme.py`, regenerate the packs with `python3 tools/build_qss.py`.
 

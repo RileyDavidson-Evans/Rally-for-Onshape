@@ -154,14 +154,41 @@ def set_sidebar_area(area):
 
 # -- Full-app Rally theme ----------------------------------------------------
 
+APP_THEME_AUTO = "auto"         # Rally Dark or Light, matching FreeCAD's palette (default)
 APP_THEME_FREECAD = "freecad"   # leave FreeCAD's own theme alone
-APP_THEMES = (APP_THEME_FREECAD, THEME_DARK, THEME_LIGHT)
+APP_THEMES = (APP_THEME_AUTO, THEME_DARK, THEME_LIGHT, APP_THEME_FREECAD)
 
 
 def app_theme():
-    value = _params().GetString("AppTheme", APP_THEME_FREECAD)
-    return value if value in APP_THEMES else APP_THEME_FREECAD
+    value = _params().GetString("AppTheme", APP_THEME_AUTO)
+    return value if value in APP_THEMES else APP_THEME_AUTO
 
 
 def set_app_theme(value):
-    _params().SetString("AppTheme", value if value in APP_THEMES else APP_THEME_FREECAD)
+    _params().SetString("AppTheme", value if value in APP_THEMES else APP_THEME_AUTO)
+
+
+def view_background_applied():
+    return _params().GetBool("ViewBackgroundApplied", False)
+
+
+def set_view_background_applied(value):
+    _params().SetBool("ViewBackgroundApplied", bool(value))
+
+
+# -- Auto-update -------------------------------------------------------------
+
+def auto_update():
+    return _params().GetBool("AutoUpdate", True)
+
+
+def set_auto_update(value):
+    _params().SetBool("AutoUpdate", bool(value))
+
+
+def installed_sha():
+    return _params().GetString("InstalledSha", "")
+
+
+def set_installed_sha(sha):
+    _params().SetString("InstalledSha", sha)

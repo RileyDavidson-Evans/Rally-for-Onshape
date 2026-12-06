@@ -53,6 +53,7 @@ def resolved_mode():
         app_theme = settings.app_theme()
         if app_theme in (settings.THEME_DARK, settings.THEME_LIGHT):
             return app_theme  # Rally app theme is on; the palette doesn't reflect it
+        # "auto" app theme and FreeCAD's own theme both follow the palette.
 
         return settings.THEME_DARK if freecad_is_dark() else settings.THEME_LIGHT
     return mode

@@ -14,7 +14,7 @@ class AppearanceGroup(QtWidgets.QGroupBox):
         form = QtWidgets.QFormLayout(self)
 
         self.app_theme = QtWidgets.QComboBox()
-        self.app_theme.addItems(["FreeCAD default", "Rally Dark", "Rally Light"])
+        self.app_theme.addItems(["Rally (match FreeCAD)", "Rally Dark", "Rally Light", "FreeCAD default"])
         self.app_theme.setCurrentIndex(settings.APP_THEMES.index(settings.app_theme()))
         self.app_theme.setToolTip("Restyles all of FreeCAD in a modern, flat look")
         form.addRow("App theme", self.app_theme)
@@ -58,10 +58,15 @@ class FeaturesGroup(QtWidgets.QGroupBox):
         self.sidebar.setChecked(settings.sidebar_enabled())
         form.addRow("", self.sidebar)
 
+        self.auto_update = QtWidgets.QCheckBox("Update Rally automatically on startup")
+        self.auto_update.setChecked(settings.auto_update())
+        form.addRow("", self.auto_update)
+
     def save(self):
         settings.set_numpad_mode(settings.NUMPAD_MODES[self.numpad.currentIndex()])
         settings.set_radial_enabled(self.radial.isChecked())
         settings.set_sidebar_enabled(self.sidebar.isChecked())
+        settings.set_auto_update(self.auto_update.isChecked())
 
 
 def _command_item(name):

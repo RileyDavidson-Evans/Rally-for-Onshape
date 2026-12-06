@@ -175,3 +175,7 @@ def register():
 
     # Wait until the main window and MDI area exist.
     QtCore.QTimer.singleShot(1500, start_all)
+
+    from . import updater
+
+    updater.start_background_update()

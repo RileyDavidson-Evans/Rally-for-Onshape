@@ -2,7 +2,7 @@
 <package format="1" xmlns="https://wiki.freecad.org/Package_Metadata">
   <name>Rally for FreeCAD</name>
   <description>Modern UI for FreeCAD: floating toolbar, radial selection menu, numeric keypad, pen sidebar and a shadcn-style dark/light theme. A native port of Rally for Onshape.</description>
-  <version>0.2.0</version>
+  <version>0.3.0</version>
   <date>2026-12-05</date>
   <maintainer email="riley.k.davidson@gmail.com">RileyDavidson-Evans</maintainer>
   <license file="LICENSE">MIT</license>
