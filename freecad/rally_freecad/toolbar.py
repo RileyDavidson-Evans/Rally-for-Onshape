@@ -2,16 +2,17 @@
 
 import FreeCADGui as Gui
 
-from . import settings, theme
+from . import settings
 from .context import ContextWatcher
 from .defaults import FIXED_ACTIONS
 from .qt import QtCore, QtWidgets
+from .theme import ThemedPanel
 from .widgets import ActionButton, DragHandle, IconButton, Separator
 
 _MARGIN = 12
 
 
-class FloatingToolbar(QtWidgets.QFrame):
+class FloatingToolbar(ThemedPanel, QtWidgets.QFrame):
     settings_requested = QtCore.Signal()
 
     def __init__(self, host):
@@ -19,7 +20,6 @@ class FloatingToolbar(QtWidgets.QFrame):
         self.setObjectName("RallyToolbar")
         self.setAttribute(QtCore.Qt.WidgetAttribute.WA_StyledBackground, True)
         self._host = host
-        self._mode = None
         self._layout = None
 
         self.watcher = ContextWatcher(self)
@@ -79,19 +79,6 @@ class FloatingToolbar(QtWidgets.QFrame):
         self._layout = layout
         self.adjustSize()
         self._place()
-
-    # -- theming -------------------------------------------------------------
-
-    def apply_theme(self):
-        self._mode = theme.resolved_mode()
-        self.setStyleSheet(theme.toolbar_stylesheet(self._mode))
-
-    def changeEvent(self, event):
-        # Follow FreeCAD when the user switches its theme (auto mode only).
-        if event.type() == QtCore.QEvent.Type.PaletteChange:
-            if theme.resolved_mode() != self._mode:
-                self.apply_theme()
-        super().changeEvent(event)
 
     # -- positioning ---------------------------------------------------------
 

@@ -95,3 +95,73 @@ def set_actions_for(context, commands):
 
 def reset_actions_for(context):
     _actions_group().RemString(context)
+
+
+# -- Floating numpad ---------------------------------------------------------
+
+NUMPAD_AUTO = "auto"      # only on touchscreen devices
+NUMPAD_ALWAYS = "always"
+NUMPAD_OFF = "off"
+NUMPAD_MODES = (NUMPAD_AUTO, NUMPAD_ALWAYS, NUMPAD_OFF)
+
+
+def numpad_mode():
+    mode = _params().GetString("NumpadMode", NUMPAD_AUTO)
+    return mode if mode in NUMPAD_MODES else NUMPAD_AUTO
+
+
+def set_numpad_mode(mode):
+    _params().SetString("NumpadMode", mode if mode in NUMPAD_MODES else NUMPAD_AUTO)
+
+
+# -- Radial selection menu ---------------------------------------------------
+
+def radial_enabled():
+    return _params().GetBool("RadialEnabled", True)
+
+
+def set_radial_enabled(value):
+    _params().SetBool("RadialEnabled", bool(value))
+
+
+# -- Pen sidebar -------------------------------------------------------------
+
+def sidebar_enabled():
+    """Defaults to on for touchscreen devices, off otherwise."""
+    p = _params()
+    if p.GetBool("HasSidebarEnabled", False):
+        return p.GetBool("SidebarEnabled", False)
+    from .touch import has_touchscreen
+
+    return has_touchscreen()
+
+
+def set_sidebar_enabled(value):
+    p = _params()
+    p.SetBool("HasSidebarEnabled", True)
+    p.SetBool("SidebarEnabled", bool(value))
+
+
+def sidebar_area():
+    """'left' or 'right'."""
+    area = _params().GetString("SidebarArea", "right")
+    return area if area in ("left", "right") else "right"
+
+
+def set_sidebar_area(area):
+    _params().SetString("SidebarArea", area if area in ("left", "right") else "right")
+
+
+# -- Full-app Rally theme ----------------------------------------------------
+
+APP_THEME_FREECAD = "freecad"   # leave FreeCAD's own theme alone
+APP_THEMES = (APP_THEME_FREECAD, THEME_DARK, THEME_LIGHT)
+
+
+def app_theme():
+    value = _params().GetString("AppTheme", APP_THEME_FREECAD)
+    return value if value in APP_THEMES else APP_THEME_FREECAD
+
+
+def set_app_theme(value):
+    _params().SetString("AppTheme", value if value in APP_THEMES else APP_THEME_FREECAD)

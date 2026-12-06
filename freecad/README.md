@@ -1,8 +1,8 @@
 # Rally for FreeCAD
 
-A native FreeCAD version of [Rally for Onshape](../README.md): a floating, touch- and pen-friendly toolbar that changes its quick actions with what you're doing, styled to match FreeCAD's light or dark theme.
+A native FreeCAD version of [Rally for Onshape](../README.md), plus a modern, shadcn/Shapr3D-style theme for the whole app.
 
-> **Status:** early preview (v0.1.0). Requires FreeCAD 1.0 or later.
+> **Status:** early preview (v0.2.0). Requires FreeCAD 1.0 or later.
 
 ## Features
 
@@ -14,9 +14,10 @@ A native FreeCAD version of [Rally for Onshape](../README.md): a floating, touch
 | Compact / Comfortable / Touch button sizes | ✅ |
 | Horizontal or vertical layout | ✅ |
 | Per-context quick-action editor | ✅ |
-| Floating numeric keypad | 📋 Planned |
-| Radial context menu | 📋 Planned |
-| Pen sidebar | 📋 Planned |
+| Floating numeric keypad for value/dimension fields | ✅ |
+| Radial menu for face / edge / vertex selections | ✅ |
+| Pen sidebar (dockable; undo/redo, confirm/cancel, tools) | ✅ |
+| Rally Dark / Rally Light full-app theme | ✅ |
 
 ## Install (manual)
 
@@ -26,7 +27,22 @@ A native FreeCAD version of [Rally for Onshape](../README.md): a floating, touch
    (or symlink it there while developing).
 3. Restart FreeCAD. The toolbar appears at the bottom of the 3D view.
 
-Show or hide it with **Tools → Rally toolbar**. Change its settings with **Tools → Rally settings…** or the ⚙ button.
+Show or hide it with **Tools → Rally toolbar**. **Tools → Rally pen sidebar** does the same for the sidebar. Everything else is under **Tools → Rally settings…** or the ⚙ button.
+
+## Modern theme
+
+Choose **App theme → Rally Dark** or **Rally Light** in Rally settings. It restyles menus, toolbars, inputs, tabs, panels, trees, the Task panel and scrollbars with a flat zinc palette, rounded corners and a blue accent. Choose **FreeCAD default** to switch back.
+
+The same themes ship as FreeCAD **preference packs** (`PreferencePacks/`), which also set a matching gradient for the 3D view background. Load them from **Edit → Preferences → General → Preference packs**. After editing `rally_freecad/app_theme.py`, regenerate the packs with `python3 tools/build_qss.py`.
+
+## Feature notes
+
+| Feature | Behaviour |
+|---|---|
+| Keypad | Appears below the focused number field. Uses real key presses, so units and expressions validate normally. Setting: touchscreens only (default), always, or off |
+| Radial menu | Appears at the cursor when you pick faces, edges or vertices in the 3D view. Turned off while editing a sketch |
+| Pen sidebar | A dock you can move left, right or floating. On by default only on touchscreen devices |
+| Quick actions | Rally settings lets you edit each list: toolbar contexts (Sketch, each workbench) and radial-menu selection kinds |
 
 ## How it works
 
@@ -47,6 +63,11 @@ Show or hide it with **Tools → Rally toolbar**. Change its settings with **Too
 | `rally_freecad/settings.py` | Persistent settings |
 | `rally_freecad/settings_dialog.py` | Settings UI |
 | `rally_freecad/defaults.py` | Default quick actions |
+| `rally_freecad/numpad.py`, `numpad_keys.py` | Floating keypad |
+| `rally_freecad/radial.py`, `selection.py` | Radial selection menu |
+| `rally_freecad/sidebar.py`, `taskpanel.py` | Pen sidebar, Task panel confirm/cancel |
+| `rally_freecad/app_theme.py`, `apply_app_theme.py` | Full-app theme |
+| `PreferencePacks/`, `tools/build_qss.py` | Theme preference packs |
 
 ## Addon Manager
 

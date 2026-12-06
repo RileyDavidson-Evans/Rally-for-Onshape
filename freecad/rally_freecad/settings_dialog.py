@@ -4,7 +4,7 @@ import FreeCADGui as Gui
 
 from . import commands, settings
 from .context import current_context
-from .defaults import DEFAULT_ACTIONS
+from .defaults import DEFAULT_ACTIONS, FALLBACK, SELECTION_KINDS
 from .qt import QtCore, QtWidgets
 
 
@@ -13,10 +13,16 @@ class AppearanceGroup(QtWidgets.QGroupBox):
         super().__init__("Appearance", parent)
         form = QtWidgets.QFormLayout(self)
 
+        self.app_theme = QtWidgets.QComboBox()
+        self.app_theme.addItems(["FreeCAD default", "Rally Dark", "Rally Light"])
+        self.app_theme.setCurrentIndex(settings.APP_THEMES.index(settings.app_theme()))
+        self.app_theme.setToolTip("Restyles all of FreeCAD in a modern, flat look")
+        form.addRow("App theme", self.app_theme)
+
         self.theme = QtWidgets.QComboBox()
-        self.theme.addItems(["Follow FreeCAD", "Dark", "Light"])
+        self.theme.addItems(["Follow app", "Dark", "Light"])
         self.theme.setCurrentIndex(settings.THEMES.index(settings.theme_mode()))
-        form.addRow("Theme", self.theme)
+        form.addRow("Rally panels", self.theme)
 
         self.size = QtWidgets.QComboBox()
         self.size.addItems(list(settings.BUTTON_SIZES))
@@ -28,9 +34,34 @@ class AppearanceGroup(QtWidgets.QGroupBox):
         form.addRow("", self.vertical)
 
     def save(self):
+        settings.set_app_theme(settings.APP_THEMES[self.app_theme.currentIndex()])
         settings.set_theme_mode(settings.THEMES[self.theme.currentIndex()])
         settings.set_button_size_name(self.size.currentText())
         settings.set_vertical(self.vertical.isChecked())
+
+
+class FeaturesGroup(QtWidgets.QGroupBox):
+    def __init__(self, parent=None):
+        super().__init__("Features", parent)
+        form = QtWidgets.QFormLayout(self)
+
+        self.numpad = QtWidgets.QComboBox()
+        self.numpad.addItems(["Touchscreens only", "Always", "Off"])
+        self.numpad.setCurrentIndex(settings.NUMPAD_MODES.index(settings.numpad_mode()))
+        form.addRow("Floating keypad", self.numpad)
+
+        self.radial = QtWidgets.QCheckBox("Show radial menu when selecting faces, edges or vertices")
+        self.radial.setChecked(settings.radial_enabled())
+        form.addRow("", self.radial)
+
+        self.sidebar = QtWidgets.QCheckBox("Show pen sidebar")
+        self.sidebar.setChecked(settings.sidebar_enabled())
+        form.addRow("", self.sidebar)
+
+    def save(self):
+        settings.set_numpad_mode(settings.NUMPAD_MODES[self.numpad.currentIndex()])
+        settings.set_radial_enabled(self.radial.isChecked())
+        settings.set_sidebar_enabled(self.sidebar.isChecked())
 
 
 def _command_item(name):
@@ -142,7 +173,8 @@ class QuickActionsGroup(QtWidgets.QGroupBox):
         top = QtWidgets.QHBoxLayout()
         top.addWidget(QtWidgets.QLabel("When in"))
         self.context = QtWidgets.QComboBox()
-        contexts = list(DEFAULT_ACTIONS)
+        contexts = [c for c in DEFAULT_ACTIONS if c not in SELECTION_KINDS]
+        contexts += list(SELECTION_KINDS)
         try:
             contexts += [w for w in Gui.listWorkbenches() if w not in contexts]
         except Exception:
@@ -178,7 +210,7 @@ class QuickActionsGroup(QtWidgets.QGroupBox):
 
     def _reset(self):
         ctx = self.context.currentText()
-        default = DEFAULT_ACTIONS.get(ctx, DEFAULT_ACTIONS["Default"])
+        default = DEFAULT_ACTIONS.get(ctx, DEFAULT_ACTIONS[FALLBACK])
         self.editor.set_commands(default)
 
     def save(self):
@@ -191,11 +223,15 @@ class SettingsDialog(QtWidgets.QDialog):
     def __init__(self, parent=None):
         super().__init__(parent or Gui.getMainWindow())
         self.setWindowTitle("Rally settings")
-        self.resize(760, 560)
+        self.resize(820, 620)
         layout = QtWidgets.QVBoxLayout(self)
         self.appearance = AppearanceGroup()
+        self.features = FeaturesGroup()
         self.actions = QuickActionsGroup()
-        layout.addWidget(self.appearance)
+        top = QtWidgets.QHBoxLayout()
+        top.addWidget(self.appearance)
+        top.addWidget(self.features)
+        layout.addLayout(top)
         layout.addWidget(self.actions, 1)
 
         buttons = QtWidgets.QDialogButtonBox(
@@ -208,5 +244,6 @@ class SettingsDialog(QtWidgets.QDialog):
 
     def accept(self):
         self.appearance.save()
+        self.features.save()
         self.actions.save()
         super().accept()

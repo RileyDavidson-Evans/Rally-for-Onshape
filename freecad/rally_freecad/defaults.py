@@ -8,6 +8,14 @@ Values are FreeCAD command names; unknown or unloaded commands are skipped.
 SKETCH = "Sketch"
 FALLBACK = "Default"
 
+# Selection kinds for the radial menu (keys share the same settings store).
+SEL_SINGLE_FACE = "Selection: single face"
+SEL_MULTI_FACE = "Selection: multiple faces"
+SEL_SINGLE_EDGE = "Selection: single edge"
+SEL_MULTI_EDGE = "Selection: multiple edges"
+SEL_VERTICES = "Selection: vertices"
+SELECTION_KINDS = (SEL_SINGLE_FACE, SEL_MULTI_FACE, SEL_SINGLE_EDGE, SEL_MULTI_EDGE, SEL_VERTICES)
+
 DEFAULT_ACTIONS = {
     SKETCH: [
         "Sketcher_CreatePolyline",
@@ -38,6 +46,34 @@ DEFAULT_ACTIONS = {
         "Part_Fuse",
         "Part_Cut",
         "Part_Fillet",
+    ],
+    SEL_SINGLE_FACE: [
+        "PartDesign_NewSketch",
+        "PartDesign_Pad",
+        "PartDesign_Pocket",
+        "PartDesign_Thickness",
+        "PartDesign_Plane",
+    ],
+    SEL_MULTI_FACE: [
+        "PartDesign_Thickness",
+        "PartDesign_Draft",
+        "PartDesign_Fillet",
+        "PartDesign_Chamfer",
+    ],
+    SEL_SINGLE_EDGE: [
+        "PartDesign_Fillet",
+        "PartDesign_Chamfer",
+        "PartDesign_Line",
+        "Std_Measure",
+    ],
+    SEL_MULTI_EDGE: [
+        "PartDesign_Fillet",
+        "PartDesign_Chamfer",
+    ],
+    SEL_VERTICES: [
+        "PartDesign_Point",
+        "PartDesign_Plane",
+        "Std_Measure",
     ],
     FALLBACK: [
         "Std_ViewFitAll",
